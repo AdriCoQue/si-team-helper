@@ -1,4 +1,4 @@
-# Pulso SI
+# Project Helper
 
 Herramienta para equipos de desarrollo que compara la **planeación** con el **avance real** de un proyecto y explica **por qué** va con retraso.
 

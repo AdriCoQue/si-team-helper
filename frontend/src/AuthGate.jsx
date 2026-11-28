@@ -30,7 +30,7 @@ function AuthForm({ status, onDone }) {
   return (
     <main className="auth-wrap">
       <form className="card auth" onSubmit={submit}>
-        <h1>Pulso SI</h1>
+        <h1>Project Helper</h1>
         <p className="mut">
           {registering
             ? 'Primer acceso: registra al líder del equipo. Será la única persona con acceso.'

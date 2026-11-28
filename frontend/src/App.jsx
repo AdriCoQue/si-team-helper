@@ -81,7 +81,7 @@ export default function App({ user, onLogout }) {
     <>
       <header>
         <div>
-          <h1>Pulso SI</h1>
+          <h1>Project Helper</h1>
           <p>Planeación vs. avance real, con diagnóstico de causas de retraso</p>
         </div>
         <div className="tools">

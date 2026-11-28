@@ -1,4 +1,4 @@
-"""Servidor HTTP de Pulso SI: API REST + frontend. Solo biblioteca estándar."""
+"""Servidor HTTP de Project Helper: API REST + frontend. Solo biblioteca estándar."""
 from __future__ import annotations
 
 import hmac
@@ -443,7 +443,7 @@ def main():
     host = os.environ.get("HOST", "0.0.0.0")
     port = int(os.environ.get("PORT", "8000"))
     srv = make_server(host, port)
-    print(f"Pulso SI escuchando en http://{host}:{port}  (base de datos: {db.DB_PATH})", flush=True)
+    print(f"Project Helper escuchando en http://{host}:{port}  (base de datos: {db.DB_PATH})", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

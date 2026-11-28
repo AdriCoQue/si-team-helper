@@ -73,7 +73,7 @@ class ApiTests(Base):
         self.assertEqual(self.call("GET", "/api/health", cookie=None)[:2], (200, {"status": "ok"}))
         st, html, _ = self.call("GET", "/", cookie=None)
         self.assertEqual(st, 200)
-        self.assertIn(b"Pulso SI", html)
+        self.assertIn(b"Project Helper", html)
         self.assertEqual(self.call("GET", "/app.js", cookie=None)[0], 200)
 
     def test_static_path_traversal_blocked(self):
