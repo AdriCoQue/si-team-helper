@@ -61,11 +61,11 @@ El backend no tiene dependencias que instalar (Python 3.11+, probado en 3.13). N
 ## Ejecutar
 
 ```bash
-python3 -m pulso                 # http://localhost:8000
+python3 -m pulso                 # http://localhost:8080
 PORT=9000 PULSO_DB=/ruta/pulso.db python3 -m pulso
 ```
 
-Variables: `HOST` (0.0.0.0), `PORT` (8000), `PULSO_DB` (pulso.db). La primera vez crea un proyecto de ejemplo.
+Variables: `HOST` (0.0.0.0), `PORT` (8080), `PULSO_DB` (pulso.db). La primera vez crea un proyecto de ejemplo.
 
 ## Desarrollar el frontend
 
@@ -76,13 +76,13 @@ npm run build        # genera ../pulso/static/{index.html,app.js,app.css}
 npm run dev          # recompila al guardar (con sourcemaps)
 ```
 
-Recarga `http://localhost:8000` tras compilar; el servidor Python sirve los archivos de `pulso/static/`.
+Recarga `http://localhost:8080` tras compilar; el servidor Python sirve los archivos de `pulso/static/`.
 
 ## Desplegar con Docker
 
 ```bash
 docker build -t pulso-si .
-docker run -p 8000:8000 -v pulso-data:/data pulso-si
+docker run -p 8080:8080 -v pulso-data:/data pulso-si
 ```
 
 El `Dockerfile` es de dos etapas: Node compila el frontend React y luego Python lo sirve junto con la API. Los datos viven en el volumen `/data`. La imagen corre como usuario sin privilegios e incluye `HEALTHCHECK` sobre `/api/health`.
@@ -117,9 +117,9 @@ Ejemplo:
 
 ```bash
 H='X-Requested-With: pulso'
-curl -c cookies.txt -X POST localhost:8000/api/auth/login -H "$H" -H 'Content-Type: application/json' \
+curl -c cookies.txt -X POST localhost:8080/api/auth/login -H "$H" -H 'Content-Type: application/json' \
      -d '{"email":"ana@equipo.com","password":"..."}'
-curl -b cookies.txt -X POST localhost:8000/api/projects -H "$H" -H 'Content-Type: application/json' \
+curl -b cookies.txt -X POST localhost:8080/api/projects -H "$H" -H 'Content-Type: application/json' \
      -d '{"name":"Mi proyecto","demo":true}'
-curl -b cookies.txt localhost:8000/api/projects/1/analysis
+curl -b cookies.txt localhost:8080/api/projects/1/analysis
 ```

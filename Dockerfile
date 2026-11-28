@@ -14,13 +14,13 @@ COPY pulso ./pulso
 COPY --from=web /pulso/static ./pulso/static
 
 # La base SQLite vive en un volumen para que los datos sobrevivan a los reinicios.
-ENV PULSO_DB=/data/pulso.db PORT=8000 HOST=0.0.0.0 PYTHONUNBUFFERED=1
+ENV PULSO_DB=/data/pulso.db PORT=8080 HOST=0.0.0.0 PYTHONUNBUFFERED=1
 RUN useradd --system --uid 10001 pulso && mkdir /data && chown pulso /data
 USER pulso
 VOLUME /data
-EXPOSE 8000
+EXPOSE 8080
 
 HEALTHCHECK --interval=30s --timeout=3s \
-  CMD python -c "import urllib.request,os; urllib.request.urlopen('http://127.0.0.1:%s/api/health' % os.environ['PORT'])"
+  CMD python -c "import urllib.request,os; urllib.request.urlopen('http://0.0.0.0:%s/api/health' % os.environ['PORT'])"
 
 CMD ["python", "-m", "pulso"]

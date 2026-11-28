@@ -409,7 +409,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_OPTIONS(self): self._dispatch("OPTIONS")
 
 
-def make_server(host="127.0.0.1", port=8000) -> ThreadingHTTPServer:
+def make_server(host="0.0.0.0", port=8080) -> ThreadingHTTPServer:
     db.init()
     return ThreadingHTTPServer((host, port), Handler)
 
@@ -441,7 +441,7 @@ def main():
     if sys.argv[1:2] == ["set-password"]:
         raise SystemExit(set_password_cli())
     host = os.environ.get("HOST", "0.0.0.0")
-    port = int(os.environ.get("PORT", "8000"))
+    port = int(os.environ.get("PORT", "8080"))
     srv = make_server(host, port)
     print(f"Project Helper escuchando en http://{host}:{port}  (base de datos: {db.DB_PATH})", flush=True)
     try:

@@ -20,8 +20,8 @@ class Base(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         db.DB_PATH = os.path.join(cls.tmp.name, "init.db")
-        cls.srv = app.make_server("127.0.0.1", 0)
-        cls.base = f"http://127.0.0.1:{cls.srv.server_address[1]}"
+        cls.srv = app.make_server("0.0.0.0", 0)
+        cls.base = f"http://0.0.0.0:{cls.srv.server_address[1]}"
         threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
 
     @classmethod
