@@ -1,0 +1,5 @@
+tests
+*.db
+__pycache__
+.git
+frontend/node_modules
